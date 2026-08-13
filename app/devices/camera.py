@@ -6,10 +6,10 @@ from random import randint
 @dataclass
 class CameraDevice:
 
-    manufacturer: str = "Sentinel Technologies"
-    model: str = "SentinelCam SC-4200"
+    manufacturer: str = "HikVision Technologies"
+    model: str = "HikVision Cam HX-6100"
     firmware: str = "3.1.7"
-    serial_number: str = "SC4200-2026-0001"
+    serial_number: str = "HV6100-2026-0001"
     mac_address: str = "94:8A:3D:12:56:A8"
     ip_address: str = "192.168.0.104"
     resolution: str = "1920×1080"

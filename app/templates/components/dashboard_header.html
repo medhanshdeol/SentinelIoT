@@ -1,0 +1,77 @@
+<div class="dashboard-header">
+
+    <div class="header-left">
+
+        <h1>
+
+            {{ camera.model }}
+
+        </h1>
+
+        <div class="device-meta">
+
+            <span>
+
+                <i data-lucide="shield-check"></i>
+
+                {{ camera.manufacturer }}
+
+            </span>
+
+            <span>
+
+                Firmware {{ camera.firmware }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <div class="info-widget">
+
+            <i data-lucide="calendar-days"></i>
+
+            <div>
+
+                <span id="currentDate"></span>
+
+                <small>Date</small>
+
+            </div>
+
+        </div>
+
+        <div class="info-widget">
+
+            <i data-lucide="clock-3"></i>
+
+            <div>
+
+                <span id="currentTime"></span>
+
+                <small>Local Time</small>
+
+            </div>
+
+        </div>
+
+        <div class="info-widget">
+
+            <i data-lucide="wifi"></i>
+
+            <div>
+
+                <span>{{ camera.uptime }}</span>
+
+                <small>Uptime</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

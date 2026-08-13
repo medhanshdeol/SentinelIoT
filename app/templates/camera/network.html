@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Network Configuration{% endblock %}
+
+{% block content %}
+<div class="dashboard fade-up">
+    <div class="dashboard-header">
+        <div>
+            <div class="badge">NETWORK</div>
+            <h1 class="dashboard-title">Network Configuration</h1>
+            <p class="dashboard-subtitle">Current simulated camera network settings.</p>
+        </div>
+    </div>
+    <div class="device-panel">
+        <div class="device-table">
+            <div class="device-row"><span>IP Address</span><strong>{{ network.ip }}</strong></div>
+            <div class="device-row"><span>Gateway</span><strong>{{ network.gateway }}</strong></div>
+            <div class="device-row"><span>DNS</span><strong>{{ network.dns }}</strong></div>
+            <div class="device-row"><span>Subnet Mask</span><strong>{{ network.subnet }}</strong></div>
+            <div class="device-row"><span>MAC Address</span><strong>{{ network.mac }}</strong></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

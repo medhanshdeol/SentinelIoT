@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attack Logs
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard fade-up">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <div class="badge">
+                📜 ATTACK LOGS
+            </div>
+
+            <h1 class="dashboard-title">
+                Security Events
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Monitor all captured honeypot activity.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="grid-4">
+
+        <div class="metric-card success">
+
+            <h2>{{ stats.total_events }}</h2>
+
+            <span>Total Events</span>
+
+        </div>
+
+        <div class="metric-card danger">
+
+            <h2>{{ stats.failed_logins }}</h2>
+
+            <span>Failed Logins</span>
+
+        </div>
+
+        <div class="metric-card">
+
+            <h2>{{ stats.unique_ips }}</h2>
+
+            <span>Unique IPs</span>
+
+        </div>
+
+        <div class="metric-card warning">
+
+            <h2>{{ events|length }}</h2>
+
+            <span>Visible Events</span>
+
+        </div>
+
+    </div>
+
+    <div class="events-operations">
+        <div class="capture-summary">
+            <div class="capture-pulse"><span></span><span></span><span></span></div>
+            <div>
+                <span class="card-kicker">LIVE CAPTURE STREAM</span>
+                <h2>{{ stats.login_attempts }} credential attempts observed</h2>
+                <p>{% if top_ips %}Most active source: <strong>{{ top_ips[0].ip or 'Unknown' }}</strong> &middot; {{ top_ips[0].count }} events{% else %}Waiting for honeypot activity{% endif %}</p>
+            </div>
+        </div>
+        <div class="page-actions">
+            <a class="action-button" href="/events/export"><i data-lucide="download"></i> Export CSV</a>
+            <form method="post" action="/events/clear" onsubmit="return confirm('Delete all captured events? This cannot be undone.');">
+                <button class="action-button danger-action" type="submit"><i data-lucide="trash-2"></i> Clear logs</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="events-workspace">
+        <div class="workspace-header">
+            <div><span class="card-kicker">EVENT DATABASE</span><h2>Captured activity</h2></div>
+            <span class="stream-count"><i></i> {{ events|length }} events shown</span>
+        </div>
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search IP, username, device, or event type..."
+            class="search-box"
+        >
+
+        <div class="events-table-wrap">
+        <table class="event-table" id="eventsTable">
+
+        <thead>
+
+        <tr>
+
+            <th>Time</th>
+
+            <th>Device</th>
+
+            <th>Event</th>
+
+            <th>IP</th>
+
+            <th>Username</th>
+
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for event in events %}
+
+        <tr>
+
+            <td>{{ event.timestamp }}</td>
+
+            <td>{{ event.device }}</td>
+
+            <td>{{ event.event_type }}</td>
+
+            <td>{{ event.ip }}</td>
+
+            <td>{{ event.username or "-" }}</td>
+
+            <td>{{ event.status }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+        </table>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="/static/js/events.js"></script>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}
+Attack Logs
+{% endblock %}
+
+{% block content %}
+
+<h1>Attack Logs</h1>
+
+<br>
+
+<table class="event-table">
+
+    <thead>
+
+    <tr>
+
+        <th>Time</th>
+
+        <th>Device</th>
+
+        <th>Event</th>
+
+        <th>IP</th>
+
+        <th>Status</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for event in events %}
+
+    <tr>
+
+        <td>
+
+            {{ event.timestamp }}
+
+        </td>
+
+        <td>
+
+            {{ event.device }}
+
+        </td>
+
+        <td>
+
+            {{ event.event_type }}
+
+        </td>
+
+        <td>
+
+            {{ event.ip }}
+
+        </td>
+
+        <td>
+
+            {{ event.status }}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

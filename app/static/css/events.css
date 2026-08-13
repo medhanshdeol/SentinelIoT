@@ -1,0 +1,55 @@
+.search-box{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:none;
+
+    background:#1f2937;
+
+    color:white;
+
+    margin-bottom:20px;
+
+}
+
+.event-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:#111827;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+.event-table th{
+
+    background:#1f2937;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+.event-table td{
+
+    padding:12px;
+
+    border-top:1px solid #374151;
+
+}
+
+.event-table tr:hover{
+
+    background:#1b2433;
+
+}

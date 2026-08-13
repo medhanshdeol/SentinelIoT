@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="dashboard fade-up">
+    <div class="dashboard-header">
+        <div><div class="badge">ANALYTICS</div><h1 class="dashboard-title">Attack Analytics</h1><p class="dashboard-subtitle">Database-backed trends from captured honeypot activity.</p></div>
+        <a class="action-button" href="/analytics"><i data-lucide="refresh-cw"></i> Refresh</a>
+    </div>
+    <div class="grid-4">
+        <div class="metric-card success"><h2>{{ summary.total_events }}</h2><span>Total Events</span></div>
+        <div class="metric-card danger"><h2>{{ summary.failed_logins }}</h2><span>Failed Logins</span></div>
+        <div class="metric-card"><h2>{{ summary.unique_ips }}</h2><span>Unique IPs</span></div>
+        <div class="metric-card warning"><h2>{{ summary.top_ip }}</h2><span>Most Active IP</span></div>
+    </div>
+    <div class="grid-2">
+        <div class="timeline-panel"><div class="panel-header"><i data-lucide="activity"></i><h2>Recent Event Timeline</h2></div><canvas id="timelineChart"></canvas></div>
+        <div class="timeline-panel"><div class="panel-header"><i data-lucide="pie-chart"></i><h2>Events by Type</h2></div><canvas id="eventTypeChart"></canvas></div>
+    </div>
+    <div class="events-panel"><div class="panel-header"><i data-lucide="network"></i><h2>Most Active Source IPs</h2></div>
+        <table class="events-table"><thead><tr><th>IP Address</th><th>Captured Events</th></tr></thead><tbody>{% for item in top_ips %}<tr><td>{{ item.ip }}</td><td>{{ item.count }}</td></tr>{% else %}<tr><td colspan="2">No events have been captured yet.</td></tr>{% endfor %}</tbody></table>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.analyticsData = {{ {"timeline": timeline, "event_types": event_types}|tojson }};</script>{% endblock %}

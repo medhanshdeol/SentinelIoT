@@ -2,7 +2,11 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>
         {% block title %}
@@ -10,39 +14,100 @@
         {% endblock %}
     </title>
 
-    <link rel="stylesheet" href="/static/css/globals.css">
+    <!-- Google Font -->
 
-    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Lucide Icons -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/variables.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/sentinel.css') }}">
 
     {% block head %}
-
     {% endblock %}
 
 </head>
 
-<body>
+<body class="{% block body_class %}showcase-page{% endblock %}">
 
-<div class="layout">
+<header class="global-showcase-nav showcase-nav">
+    <a class="brand-lockup" href="/camera/dashboard" aria-label="SentinelIoT dashboard">
+        <img src="{{ url_for('static', path='images/sentinel-iot-brand.png') }}" alt="Sentinel IoT">
+    </a>
+    <nav class="showcase-tabs" aria-label="Primary navigation">
+        <a class="{% if active_page == 'dashboard' %}active{% endif %}" href="/camera/dashboard">Dashboard</a>
+        <a class="{% if active_page == 'events' %}active{% endif %}" href="/events/">Events</a>
+        <a class="{% if active_page == 'analytics' %}active{% endif %}" href="/analytics">Analytics</a>
+        <a class="{% if active_page == 'ai' %}active{% endif %}" href="/ai">AI</a>
+    </nav>
+    <div class="system-health" aria-label="All systems operational">
+        <div class="health-state"><span></span><div><small>LIVE DEFENSE</small><strong>All systems operational</strong></div></div>
+        <div class="health-nodes"><span><i data-lucide="camera"></i> Camera</span><span><i data-lucide="database"></i> Storage</span><span><i data-lucide="brain-circuit"></i> AI</span></div>
+    </div>
+</header>
+
+<div class="app">
+
+    <!-- Sidebar -->
 
     {% include "components/sidebar.html" %}
 
+    <!-- Main Area -->
+
     <div class="main">
+
+        <!-- Navbar -->
 
         {% include "components/navbar.html" %}
 
-        <div class="content">
+        <!-- Dashboard/Page Content -->
+
+        <main class="content">
 
             {% block content %}
-
             {% endblock %}
 
-        </div>
+        </main>
+
+        <!-- Footer -->
+
+        {% include "components/footer.html" %}
 
     </div>
 
 </div>
 
+<!-- Initialize Icons -->
+
+<script>
+    lucide.createIcons();
+</script>
+
+<!-- Main JS -->
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', path='js/dashboard.js') }}"></script>
+
+<script src="{{ url_for('static', path='js/charts.js') }}"></script>
+
+{% block scripts %}
+{% endblock %}
+
 </body>
 
 </html>
-<link rel="stylesheet" href="/static/css/components.css">

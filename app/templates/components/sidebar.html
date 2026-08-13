@@ -1,25 +1,115 @@
 <aside class="sidebar">
 
-    <div class="logo">
+    <div>
 
-        SentinelIoT
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            <div>
+                <h2>SentinelIoT</h2>
+                <span>Security Operations Center</span>
+            </div>
+
+        </div>
+
+        <nav class="menu">
+
+            <a href="/camera/dashboard"
+               class="menu-item {% if active_page == 'dashboard' %}active{% endif %}">
+
+                <i data-lucide="layout-dashboard"></i>
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="/camera/login"
+               class="menu-item {% if active_page == 'camera' %}active{% endif %}">
+
+                <i data-lucide="camera"></i>
+
+                <span>Camera</span>
+
+            </a>
+
+            <a href="/camera/deviceinfo"
+               class="menu-item {% if active_page == 'deviceinfo' %}active{% endif %}">
+
+                <i data-lucide="cpu"></i>
+
+                <span>Device Info</span>
+
+            </a>
+
+            <a href="/camera/network"
+               class="menu-item {% if active_page == 'network' %}active{% endif %}">
+
+                <i data-lucide="network"></i>
+
+                <span>Network</span>
+
+            </a>
+
+            <a href="/events/"
+               class="menu-item {% if active_page == 'events' %}active{% endif %}">
+
+                <i data-lucide="shield-alert"></i>
+
+                <span>Attack Logs</span>
+
+            </a>
+
+            <a href="/ai"
+               class="menu-item {% if active_page == 'ai' %}active{% endif %}">
+
+                <i data-lucide="brain-circuit"></i>
+
+                <span>AI Detection</span>
+
+            </a>
+
+            <a href="/analytics"
+               class="menu-item {% if active_page == 'analytics' %}active{% endif %}">
+
+                <i data-lucide="bar-chart-3"></i>
+
+                <span>Analytics</span>
+
+            </a>
+
+
+            <a href="/settings"
+               class="menu-item {% if active_page == 'settings' %}active{% endif %}">
+
+                <i data-lucide="settings"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </nav>
 
     </div>
 
-    <nav>
+    <div class="system-panel">
 
-        <a href="/">🏠 Dashboard</a>
+        <div class="system-header">
 
-        <a href="/camera/dashboard">📷 Camera</a>
+            <div class="online-dot"></div>
 
-        <a href="/camera/deviceinfo">📄 Device Info</a>
+            <span>System Secure</span>
 
-        <a href="#">📊 Attack Logs</a>
+        </div>
 
-        <a href="#">🤖 AI Detection</a>
+        <p>
 
-        <a href="#">⚙ Settings</a>
+            All monitored devices are operating normally.
 
-    </nav>
+        </p>
+
+    </div>
 
 </aside>

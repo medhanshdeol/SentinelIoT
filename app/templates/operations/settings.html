@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}System Settings{% endblock %}
+{% block content %}
+<div class="dashboard fade-up"><div class="dashboard-header"><div><div class="badge">SYSTEM</div><h1 class="dashboard-title">Honeypot Settings</h1><p class="dashboard-subtitle">Runtime status and operational controls.</p></div></div>
+<div class="grid-2"><div class="device-panel"><div class="panel-header"><i data-lucide="server"></i><h2>Runtime</h2></div><div class="device-table"><div class="device-row"><span>Service</span><strong class="success-badge">ONLINE</strong></div><div class="device-row"><span>Storage</span><strong>SQLite</strong></div><div class="device-row"><span>Events retained</span><strong>{{ summary.total_events }}</strong></div><div class="device-row"><span>Captured IPs</span><strong>{{ summary.unique_ips }}</strong></div></div></div><div class="ai-panel"><div class="panel-header"><i data-lucide="sliders-horizontal"></i><h2>Operations</h2></div><p>Use the log view to export event metadata or clear captured events after review.</p><br><a class="action-button" href="/events/"><i data-lucide="shield-alert"></i> Open attack logs</a></div></div></div>
+{% endblock %}

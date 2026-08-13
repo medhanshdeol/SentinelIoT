@@ -1,0 +1,67 @@
+<div class="events-panel">
+
+    <div class="panel-header">
+
+        <i data-lucide="list"></i>
+
+        <h2>Recent Events</h2>
+
+    </div>
+
+    <table class="events-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Type</th>
+
+                <th>IP</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for event in stats.recent_events %}
+
+            <tr>
+
+                <td>{{ event.event_type }}</td>
+
+                <td>{{ event.ip }}</td>
+
+                <td>
+
+                    {% if event.status == "FAILED" %}
+
+                    <span class="danger-badge">
+
+                        FAILED
+
+                    </span>
+
+                    {% else %}
+
+                    <span class="success-badge">
+
+                        SUCCESS
+
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>

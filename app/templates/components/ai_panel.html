@@ -1,0 +1,59 @@
+<div class="ai-panel">
+
+    <div class="panel-header">
+
+        <i data-lucide="brain"></i>
+
+        <h2>AI Threat Intelligence</h2>
+
+    </div>
+
+    <div class="threat-score">
+
+        {{ ai.score }}
+
+    </div>
+
+    <div class="threat-level">
+
+        {{ ai.level }}
+
+    </div>
+
+    <br>
+
+    <strong>Reasons</strong>
+
+    <ul>
+
+        {% for reason in ai.reasons %}
+
+        <li>{{ reason }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    <br>
+
+    <strong>Recommendations</strong>
+
+    <ul>
+
+        {% for recommendation in ai.recommendations %}
+
+        <li>{{ recommendation }}</li>
+
+        {% endfor %}
+
+    </ul>
+
+    <br>
+
+    <small>
+
+        Generated : {{ ai.generated_at }}
+
+    </small>
+
+</div>

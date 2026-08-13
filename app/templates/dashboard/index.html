@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}SentinelIoT Dashboard{% endblock %}
+{% block body_class %}dashboard-showcase{% endblock %}
+
+{% block content %}
+<section class="zecco-dashboard">
+    <header class="showcase-nav">
+        <a class="brand-lockup" href="/camera/dashboard" aria-label="SentinelIoT dashboard">
+            <img src="{{ url_for('static', path='images/sentinel-iot-brand.png') }}" alt="Sentinel IoT">
+        </a>
+        <nav class="showcase-tabs" aria-label="Dashboard navigation">
+            <a class="active" href="/camera/dashboard">Dashboard</a>
+            <a href="/events/">Events</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/ai">AI</a>
+        </nav>
+        <div class="system-health" aria-label="All systems operational">
+            <div class="health-state"><span></span><div><small>LIVE DEFENSE</small><strong>All systems operational</strong></div></div>
+            <div class="health-nodes"><span><i data-lucide="camera"></i> Camera</span><span><i data-lucide="database"></i> Storage</span><span><i data-lucide="brain-circuit"></i> AI</span></div>
+        </div>
+    </header>
+
+    <div class="showcase-grid">
+        <article class="showcase-card identity-card">
+            <span class="card-kicker">SIMULATED DEVICE</span>
+            <div class="device-orbit"><i data-lucide="cctv"></i></div>
+            <h1>{{ camera.model }}</h1>
+            <p>Adaptive camera honeypot built to observe, record, and profile hostile activity.</p>
+            <a class="text-link" href="/camera/deviceinfo">View device profile <i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="showcase-card event-total-card">
+            <span class="card-kicker">CAPTURED ACTIVITY</span>
+            <strong>{{ stats.total_events }}</strong>
+            <span class="metric-caption">Total security events</span>
+            <div class="activity-arc"><span></span></div>
+            <div class="arc-labels"><span>MONITOR</span><span>ANALYZE</span><span>RESPOND</span></div>
+        </article>
+
+        <article class="showcase-card intelligence-card">
+            <div class="card-heading"><span class="card-kicker">THREAT INTELLIGENCE</span><span class="risk-pill {{ ai.level|lower }}">{{ ai.level }}</span></div>
+            <h2>Risk score <strong>{{ ai.score }}</strong><small>/100</small></h2>
+            <div class="signal-list">
+                <div><span>Failed logins</span><b>{{ stats.failed_logins }}</b></div>
+                <div><span>Unique source IPs</span><b>{{ stats.unique_ips }}</b></div>
+                <div><span>Failure ratio</span><b>{{ ai.failure_ratio }}%</b></div>
+            </div>
+            <div class="intelligence-orbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+
+        <article class="showcase-card timeline-card">
+            <div class="card-heading"><span class="card-kicker">ATTACK TIMELINE</span><a href="/analytics">Explore <i data-lucide="arrow-up-right"></i></a></div>
+            <canvas id="attackChart"></canvas>
+        </article>
+
+        <article class="showcase-card status-card">
+            <span class="card-kicker">DEVICE HEALTH</span>
+            <div class="health-metrics">
+                <div><i data-lucide="cpu"></i><b>{{ status.cpu }}%</b><span>CPU</span></div>
+                <div><i data-lucide="memory-stick"></i><b>{{ status.memory }}%</b><span>MEMORY</span></div>
+                <div><i data-lucide="thermometer"></i><b>{{ status.temperature }}&deg;</b><span>TEMP</span></div>
+            </div>
+            <a class="text-link" href="/camera/network">Network settings <i data-lucide="arrow-up-right"></i></a>
+        </article>
+
+        <article class="showcase-card events-card">
+            <div class="card-heading"><span class="card-kicker">LATEST SIGNALS</span><a href="/events/">Open logs <i data-lucide="arrow-up-right"></i></a></div>
+            <div class="showcase-events">
+                {% for event in stats.recent_events[:4] %}
+                <div><span class="event-dot {{ event.status|lower }}"></span><span>{{ event.event_type|replace('_', ' ') }}</span><small>{{ event.ip or 'Unknown source' }}</small></div>
+                {% else %}
+                <p>No activity captured yet. Camera login attempts will appear here.</p>
+                {% endfor %}
+            </div>
+        </article>
+    </div>
+</section>
+{% endblock %}
