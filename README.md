@@ -22,32 +22,12 @@ Tech Stack
 - JavaScript
 - SQLite 
 
-Project Structure
+<img width="1889" height="1037" alt="image" src="https://github.com/user-attachments/assets/59f6fc92-da53-49a7-91fd-a09abeddbe21" />
 
-SentinelIoT
-│
-├── app/
-├── data/
-├── docs/
-├── research/
-├── scripts/
-├── tests/
-├── logs/
-├── requirements.txt
-└── README.md
-```
-Roadmap
+<img width="1891" height="1034" alt="image" src="https://github.com/user-attachments/assets/739cb861-f653-4058-b5b2-dbc353cb0303" />
 
-- [x] Project Initialization
-- [x] Camera Module
-- [x] Dashboard UI
-- [x] Device Information
-- [ ] SQLite Integration
-- [ ] Attack Logs
-- [ ] Analytics
-- [ ] AI Detection
-- [ ] Adaptive Deception
+<img width="1880" height="1037" alt="image" src="https://github.com/user-attachments/assets/5087b5be-eaa4-4758-8450-57c389a91ae4" />
 
----
+<img width="1892" height="1030" alt="image" src="https://github.com/user-attachments/assets/5519a218-0cda-467a-b0e5-3a9cf7a7a10e" />
 
-Built as a Cybersecurity & IoT Research Project.
+
